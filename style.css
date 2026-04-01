@@ -1,0 +1,133 @@
+/* Central University AI Chatbot - Red & Gold Theme CSS for Phase 2 */
+:root {
+  --primary-red: #DC2626;
+  --primary-gold: #D4AF37;
+  --gold-light: #FEF3C7;
+  --red-light: #FEE2E2;
+  --red-dark: #B91C1C;
+  --amber-500: #F59E0B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 50%, #fdba74 100%);
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #fecaca;
+}
+
+h1 {
+  background: linear-gradient(135deg, #DC2626, #F59E0B, #D4AF37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+}
+
+#loadingSpinner .w-16 {
+  border-color: #fecaca;
+  border-top-color: var(--primary-red);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#messageInput {
+  border-color: #fecaca !important;
+}
+
+#messageInput:focus {
+  border-color: var(--primary-red) !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+#sendButton {
+  background: linear-gradient(135deg, var(--primary-red), var(--amber-500)) !important;
+}
+
+#sendButton:hover {
+  background: linear-gradient(135deg, var(--red-dark), var(--primary-gold)) !important;
+  transform: translateY(-2px);
+}
+
+/* Message styling - no background rectangles */
+.message-text.user-message {
+  background: none !important;
+  color: var(--primary-red) !important;
+  font-weight: 600;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+.message-text.bot-message {
+  background: none !important;
+  color: #374151 !important;
+  font-weight: 500;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+.message-time {
+  font-size: 0.75rem;
+  color: #9CA3AF;
+  margin-top: 0.25rem;
+}
+
+/* No scrollbar in chat */
+.chat-container {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.chat-container::-webkit-scrollbar {
+  display: none; /* Chrome/Safari/Webkit */
+}
+
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.typing-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary-gold);
+  animation: typing 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+  0%, 60%, 100% { transform: scale(1); opacity: 0.4; }
+  30% { transform: scale(1.2); opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .max-w-4xl {
+    margin: 0 1rem;
+    padding: 0 0.5rem;
+  }
+}
